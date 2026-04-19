@@ -1,0 +1,600 @@
+version: 1
+method_families:
+  - method_family: econometrics
+    label: Econometrics and panel causal inference
+    aliases:
+      - econometrics
+      - regression
+      - 回归
+      - 计量经济
+      - panel regression
+      - 面板回归
+      - fixed effects
+      - 固定效应
+      - did
+      - event study
+      - arima
+    methods:
+      - OLS
+      - WLS
+      - GLS
+      - GLSAR
+      - logistic_regression
+      - probit
+      - tobit
+      - quantile_regression
+      - pooled_ols
+      - fixed_effects
+      - random_effects
+      - first_difference
+      - two_way_fixed_effects
+      - Fama_MacBeth
+      - IV_2SLS
+      - DID
+      - event_study
+      - ARIMA
+      - SARIMAX
+      - VAR
+      - VECM
+      - GARCH
+      - survival_hazard_scaffold
+    supported_tasks:
+      - explanatory
+      - causal_panel
+      - predictive
+    supported_data_types:
+      - cross_sectional_tabular
+      - panel_data
+      - time_series
+    interpretability_level: high
+    prediction_orientation: medium
+    causal_orientation: high
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - finance
+      - accounting
+      - carbon_finance
+      - esg
+      - management_social_science
+    default_outputs:
+      - RegressionResult
+      - PanelCausalResult
+    implementation_backend: python
+    default_metrics:
+      - r_squared
+      - adjusted_r_squared
+      - rmse
+      - aic
+      - bic
+      - parallel_trends
+      - event_window_abnormal_return
+    fallback_rules:
+      - Prefer fixed effects or simpler OLS baselines before more complex causal estimators when design is underspecified.
+      - Use classical ML only when the user is prediction-first rather than explanation-first.
+  - method_family: configurational_qca
+    label: Configurational QCA
+    aliases:
+      - qca
+      - fsqca
+      - csqca
+      - mvqca
+      - tqca
+      - equifinality
+      - 组态
+      - 构型
+      - 多重路径
+    methods:
+      - csQCA
+      - fsQCA
+      - mvQCA
+      - tQCA
+      - calibration
+      - truth_table_generation
+      - minimization
+      - consistency_coverage_reporting
+      - robustness_analysis
+      - sensitivity_analysis
+    supported_tasks:
+      - configurational
+      - mixed_method
+    supported_data_types:
+      - cross_sectional_tabular
+      - panel_data
+    interpretability_level: high
+    prediction_orientation: low
+    causal_orientation: medium
+    configurational_orientation: high
+    necessity_orientation: medium
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - esg
+      - carbon_finance
+      - management_social_science
+      - accounting
+    default_outputs:
+      - QCAResult
+    implementation_backend: r
+    default_metrics:
+      - consistency
+      - raw_coverage
+      - unique_coverage
+    fallback_rules:
+      - Use NCA alongside QCA only when the user explicitly asks about necessary conditions or thresholds.
+      - Do not replace QCA with regression for equifinality questions.
+  - method_family: necessity_nca
+    label: Necessary Condition Analysis
+    aliases:
+      - nca
+      - necessary condition
+      - necessary conditions
+      - bottleneck
+      - ceiling line
+      - prerequisite
+      - 必要条件
+      - 门槛
+      - 瓶颈
+    methods:
+      - NCA
+      - ceiling_line_analysis
+      - effect_size
+      - bottleneck_table
+      - necessary_but_not_sufficient_logic
+    supported_tasks:
+      - necessity
+    supported_data_types:
+      - cross_sectional_tabular
+      - panel_data
+    interpretability_level: high
+    prediction_orientation: low
+    causal_orientation: medium
+    configurational_orientation: medium
+    necessity_orientation: high
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - esg
+      - carbon_finance
+      - management_social_science
+      - accounting
+    default_outputs:
+      - NCAResult
+    implementation_backend: r
+    default_metrics:
+      - effect_size
+      - bottleneck_level
+      - ceiling_accuracy
+    fallback_rules:
+      - Use QCA instead when the user is asking about combinations rather than prerequisites.
+  - method_family: classical_ml
+    label: Classical machine learning
+    aliases:
+      - machine learning
+      - 机器学习
+      - random forest
+      - xgboost
+      - lasso
+      - svm
+      - cluster
+      - clusters
+      - latent clusters
+      - clustering
+      - anomaly detection
+      - 预测模型
+      - 聚类
+      - 异常检测
+    methods:
+      - linear_regression
+      - ridge
+      - lasso
+      - elastic_net
+      - logistic_regression
+      - naive_bayes
+      - kNN
+      - decision_tree
+      - random_forest
+      - extra_trees
+      - AdaBoost
+      - gradient_boosting
+      - XGBoost
+      - LightGBM
+      - CatBoost
+      - SVM
+      - SVR
+      - gaussian_process_scaffold
+      - k_means
+      - hierarchical_clustering
+      - DBSCAN
+      - spectral_clustering
+      - PCA
+      - ICA
+      - factor_analysis_scaffold
+      - t_SNE
+      - UMAP
+      - isolation_forest
+      - one_class_SVM
+      - local_outlier_factor
+      - imbalanced_learning_workflow
+      - SHAP_hooks
+      - cross_validation
+    supported_tasks:
+      - predictive
+      - anomaly_detection
+      - exploratory_unsupervised
+    supported_data_types:
+      - cross_sectional_tabular
+      - panel_data
+      - time_series
+    interpretability_level: medium
+    prediction_orientation: high
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - finance
+      - accounting
+      - carbon_finance
+      - esg
+    default_outputs:
+      - PredictiveMLResult
+    implementation_backend: python
+    default_metrics:
+      - auc
+      - f1
+      - precision
+      - recall
+      - rmse
+      - mae
+      - silhouette
+    fallback_rules:
+      - Start with linear and tree-based baselines before boosting stacks when the user does not demand SOTA.
+      - Use deep learning only when explicit model requests or data shape justify it.
+  - method_family: deep_learning
+    label: Deep learning
+    aliases:
+      - deep learning
+      - neural network
+      - transformer
+      - lstm
+      - gru
+      - tcn
+      - tabnet
+      - patchtst
+      - 深度学习
+      - 神经网络
+      - 图像模型
+    methods:
+      - MLP
+      - residual_MLP_scaffold
+      - TabNet
+      - TabTransformer
+      - FT_Transformer
+      - SAINT
+      - tabular_autoencoder
+      - tabular_VAE
+      - temporal_CNN
+      - vanilla_RNN
+      - LSTM
+      - GRU
+      - TCN
+      - seq2seq_attention
+      - DeepAR
+      - N_BEATS
+      - N_HiTS
+      - Temporal Fusion Transformer
+      - Informer
+      - Autoformer_scaffold
+      - PatchTST
+      - Mamba_placeholder
+      - diffusion_placeholder
+    supported_tasks:
+      - predictive
+      - anomaly_detection
+    supported_data_types:
+      - cross_sectional_tabular
+      - time_series
+    interpretability_level: low
+    prediction_orientation: high
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: low
+    graph_learning_orientation: medium
+    preferred_domains:
+      - finance
+      - carbon_finance
+      - esg
+    default_outputs:
+      - DeepForecastResult
+    implementation_backend: python
+    default_metrics:
+      - rmse
+      - mae
+      - mape
+      - calibration_error
+    fallback_rules:
+      - Do not default to deep learning when sample size is small or interpretability is central.
+      - Prefer econometric or classical ML baselines unless the user explicitly requests deep models.
+  - method_family: nlp_document_ai
+    label: Finance and ESG NLP
+    aliases:
+      - nlp
+      - text mining
+      - disclosure mining
+      - disclosure text
+      - greenwashing
+      - extract
+      - annual reports
+      - esg reports
+      - document analysis
+      - finbert
+      - bert
+      - longformer
+      - layoutlm
+      - 文本挖掘
+      - 披露分析
+      - 文本分类
+      - 年报文本
+      - 漂绿识别
+    methods:
+      - TextCNN
+      - BiLSTM
+      - BiLSTM_attention
+      - BERT
+      - RoBERTa
+      - DeBERTa
+      - Longformer
+      - FinBERT
+      - sentence_transformer_embeddings
+      - cross_encoder_reranker_hooks
+      - LayoutLM
+    supported_tasks:
+      - text_mining
+      - predictive
+      - mixed_method
+    supported_data_types:
+      - text_corpus
+      - document_images
+    interpretability_level: medium
+    prediction_orientation: high
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - esg
+      - accounting
+      - carbon_finance
+      - finance
+    default_outputs:
+      - NLPResult
+    implementation_backend: python
+    default_metrics:
+      - f1
+      - precision
+      - recall
+      - map_at_k
+      - extraction_accuracy
+    fallback_rules:
+      - Use domain-specific transformers before generic encoders for finance and ESG disclosure tasks.
+      - Escalate to vision models only when visual layout or scanned imagery is central to the problem.
+  - method_family: social_network_analysis
+    label: Social network analysis
+    aliases:
+      - social network analysis
+      - sna
+      - community
+      - communities
+      - centrality
+      - community detection
+      - louvain
+      - leiden
+      - pagerank
+      - 网络分析
+      - 中心性
+      - 社区发现
+      - 董事连锁
+    methods:
+      - graph_construction
+      - directed_graphs
+      - undirected_graphs
+      - weighted_graphs
+      - temporal_network_scaffold
+      - degree
+      - betweenness
+      - closeness
+      - eigenvector
+      - Katz
+      - PageRank
+      - connected_components
+      - strongly_connected_components
+      - weakly_connected_components
+      - k_core
+      - core_periphery_scaffold
+      - Louvain
+      - Leiden
+      - Girvan_Newman
+      - modularity
+      - partition_quality
+      - ego_networks
+      - brokerage_scaffold
+    supported_tasks:
+      - relational
+      - exploratory_unsupervised
+    supported_data_types:
+      - edge_list
+      - graph
+    interpretability_level: high
+    prediction_orientation: low
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: high
+    graph_learning_orientation: low
+    preferred_domains:
+      - carbon_finance
+      - esg
+      - management_social_science
+      - finance
+    default_outputs:
+      - SNAResult
+    implementation_backend: python
+    default_metrics:
+      - modularity
+      - centrality_distribution
+      - community_count
+      - density
+    fallback_rules:
+      - Keep SNA separate from GNN unless the user explicitly asks for prediction on graph structure.
+  - method_family: graph_learning
+    label: Graph learning and GNN
+    aliases:
+      - graph learning
+      - gnn
+      - graph neural network
+      - gcn
+      - graphsage
+      - gat
+      - rgcn
+      - 图学习
+      - 图神经网络
+      - 链路预测
+      - 节点分类
+    methods:
+      - GCN
+      - GraphSAGE
+      - GAT
+      - GIN
+      - RGCN
+      - HAN
+      - HGT
+      - HeteroConv
+      - GAE
+      - VGAE
+    supported_tasks:
+      - graph_prediction
+      - predictive
+    supported_data_types:
+      - graph
+      - edge_list
+    interpretability_level: low
+    prediction_orientation: high
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: medium
+    graph_learning_orientation: high
+    preferred_domains:
+      - carbon_finance
+      - finance
+      - esg
+    default_outputs:
+      - GNNResult
+    implementation_backend: python
+    default_metrics:
+      - auc
+      - average_precision
+      - roc_auc
+      - accuracy
+    fallback_rules:
+      - Only use GNN as the primary family for graph-predictive or graph-representation tasks.
+      - Prefer SNA for centrality, community detection, and descriptive structural questions.
+  - method_family: vision_document
+    label: Vision and document-image analysis
+    aliases:
+      - vision
+      - document image
+      - scanned filings
+      - table regions
+      - signature blocks
+      - scanned filing
+      - vit
+      - swin
+      - remote sensing
+      - satellite
+      - 文档图像
+      - 扫描版
+      - 遥感
+    methods:
+      - ResNet
+      - EfficientNet
+      - ViT
+      - Swin
+    supported_tasks:
+      - text_mining
+      - predictive
+    supported_data_types:
+      - document_images
+    interpretability_level: low
+    prediction_orientation: medium
+    causal_orientation: low
+    configurational_orientation: low
+    necessity_orientation: low
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - esg
+      - carbon_finance
+      - accounting
+    default_outputs:
+      - VisionDocumentResult
+    implementation_backend: python
+    default_metrics:
+      - accuracy
+      - map
+      - intersection_over_union
+    fallback_rules:
+      - Vision is optional and should not displace text or econometric methods unless imagery is the core input.
+  - method_family: mixed_method_synthesis
+    label: Mixed-method synthesis
+    aliases:
+      - mixed method
+      - mixed-method
+      - synthesis
+      - triangulate
+      - interview
+      - qualitative integration
+      - triangulation
+      - integrate qualitative
+      - 混合方法
+      - 三角互证
+      - 访谈整合
+    methods:
+      - sequential_explanatory_design
+      - convergent_parallel_design
+      - embedded_design
+      - qualitative_quantitative_integration
+    supported_tasks:
+      - mixed_method
+    supported_data_types:
+      - cross_sectional_tabular
+      - panel_data
+      - text_corpus
+      - document_images
+    interpretability_level: high
+    prediction_orientation: low
+    causal_orientation: medium
+    configurational_orientation: medium
+    necessity_orientation: medium
+    network_orientation: low
+    graph_learning_orientation: low
+    preferred_domains:
+      - management_social_science
+      - esg
+      - accounting
+      - carbon_finance
+    default_outputs:
+      - MixedMethodSynthesisResult
+    implementation_backend: shell
+    default_metrics:
+      - convergence
+      - divergence
+      - explanatory_depth
+    fallback_rules:
+      - Mixed-method synthesis is reserved for explicit integration requests, not routine multi-model benchmarking.

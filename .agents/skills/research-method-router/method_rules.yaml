@@ -1,0 +1,106 @@
+version: 1
+selection_policy:
+  fallback_family: econometrics
+  shortlist_limit: 3
+  ambiguity_gap: 2.0
+  minimum_positive_score: 1.0
+  bonus_rules:
+    explicit_family_match: 12.0
+    deep_learning_request: 7.0
+    mixed_method_request: 7.0
+    interpretability_preference:
+      econometrics: 3.0
+      necessity_nca: 2.0
+      configurational_qca: 1.5
+    simple_baseline_preference:
+      econometrics: 2.5
+      classical_ml: 2.5
+  penalty_rules:
+    interpretability_sensitive:
+      deep_learning: -4.0
+      graph_learning: -2.0
+    small_sample:
+      deep_learning: -3.0
+      graph_learning: -2.0
+    non_text_request:
+      nlp_document_ai: -1.5
+    non_visual_request:
+      vision_document: -2.0
+    non_graph_prediction_request:
+      graph_learning: -2.0
+    non_relational_request:
+      social_network_analysis: -1.5
+    non_mixed_method_request:
+      mixed_method_synthesis: -3.0
+task_family_rules:
+  explanatory:
+    econometrics: 9.0
+    classical_ml: 1.0
+  causal_panel:
+    econometrics: 11.0
+    mixed_method_synthesis: 1.5
+  predictive:
+    classical_ml: 8.0
+    econometrics: 4.0
+    deep_learning: 2.0
+  configurational:
+    configurational_qca: 12.0
+  necessity:
+    necessity_nca: 12.0
+  relational:
+    social_network_analysis: 12.0
+    graph_learning: 2.0
+  graph_prediction:
+    graph_learning: 13.0
+  text_mining:
+    nlp_document_ai: 12.0
+    vision_document: 2.0
+  anomaly_detection:
+    classical_ml: 11.0
+    deep_learning: 2.0
+  mixed_method:
+    mixed_method_synthesis: 13.0
+    econometrics: 2.0
+    nlp_document_ai: 2.0
+  exploratory_unsupervised:
+    classical_ml: 10.0
+    social_network_analysis: 2.0
+data_type_rules:
+  panel_data:
+    econometrics: 6.0
+  cross_sectional_tabular:
+    econometrics: 2.0
+    classical_ml: 3.0
+  time_series:
+    econometrics: 6.0
+    deep_learning: 4.0
+  text_corpus:
+    nlp_document_ai: 10.0
+    mixed_method_synthesis: 1.0
+  document_images:
+    vision_document: 12.0
+  edge_list:
+    social_network_analysis: 7.0
+    graph_learning: 3.0
+  graph:
+    graph_learning: 9.0
+output_style_rules:
+  coefficient_table:
+    econometrics: 4.0
+    necessity_nca: 1.0
+  forecast_dashboard:
+    econometrics: 3.0
+    deep_learning: 3.0
+    classical_ml: 1.0
+  network_report:
+    social_network_analysis: 4.0
+  case_configurations:
+    configurational_qca: 4.0
+  necessity_bottleneck:
+    necessity_nca: 4.0
+  model_card:
+    classical_ml: 3.0
+    deep_learning: 3.0
+    graph_learning: 2.0
+  mixed_method_brief:
+    mixed_method_synthesis: 4.0

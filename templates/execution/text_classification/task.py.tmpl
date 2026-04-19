@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+
+REPO_ROOT = Path(r"{{repo_root}}")
+SRC = REPO_ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from execution.tasks.text_classification import run_text_classification_package
+
+
+def run_pipeline(package_dir, config):
+    return run_text_classification_package(Path(package_dir), config)

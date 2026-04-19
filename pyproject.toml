@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-method-router"
+version = "0.1.0"
+description = "Cross-agent research method router with runnable baseline executors and auditable routing."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "networkx>=3.4.2",
+  "numpy>=2.2.5",
+  "openpyxl>=3.1.5",
+  "pandas>=2.2.3",
+  "Pillow>=11.2.1",
+  "PyYAML>=6.0.2",
+  "scikit-learn>=1.6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=25.1.0",
+  "mypy>=1.15.0",
+  "pytest>=8.3.5",
+  "pytest-cov>=6.1.1",
+  "ruff>=0.11.6",
+]
+research-panel = [
+  "statsmodels>=0.14.4",
+  "linearmodels>=6.1",
+]
+research-boosting = [
+  "xgboost>=2.1.3",
+]
+research-transformers = [
+  "sentence-transformers>=3.2.1",
+  "transformers>=4.46.0",
+]
+research-graph = [
+  "torch>=2.6.0",
+  "torch-geometric>=2.6.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+  "router*",
+  "preprocessing*",
+  "execution*",
+  "methods*",
+  "utils*",
+  "reports*",
+  "adapters*",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "ASYNC"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = []
+warn_return_any = false
+warn_unused_configs = true
+ignore_missing_imports = true
+check_untyped_defs = true
+disable_error_code = ["attr-defined", "arg-type", "call-overload"]

@@ -1,0 +1,443 @@
+version: 2
+defaults:
+  task_family: explanatory
+  data_type: cross_sectional_tabular
+  output_style: general_research_report
+language_rules:
+  cue_sets:
+    bilingual_research:
+      - 研究
+      - 方法
+      - 数据
+      - 模型
+      - analysis
+      - method
+      - data
+      - model
+unknown_rules:
+  max_total_cues_for_unknown: 0
+clarification_rules:
+  default_questions:
+    - 你的目标是解释因果/机制，还是做预测/分类？
+    - 你的输入数据主要是表格、文本，还是两者都有？
+    - 你更看重可解释性，还是预测效果？
+  conflicting_task_groups:
+    - [explanatory, predictive]
+    - [causal_panel, predictive]
+    - [causal_panel, text_mining]
+    - [relational, graph_prediction]
+  require_data_type_for_tasks:
+    - predictive
+    - text_mining
+    - graph_prediction
+task_families:
+  explanatory:
+    description: coefficient-based explanation and hypothesis testing
+    cues:
+      - test whether
+      - explain
+      - effect of
+      - association
+      - coefficient
+      - hypothesis
+      - determinants
+      - relationship between
+      - 检验是否
+      - 解释
+      - 影响
+      - 作用机制
+      - 系数
+      - 假设
+      - 决定因素
+      - 关系
+  causal_panel:
+    description: quasi-experimental and panel causal inference
+    cues:
+      - difference in differences
+      - did
+      - event study
+      - instrumental variable
+      - 2sls
+      - causal inference
+      - causal effect
+      - policy impact
+      - panel data
+      - fixed effects
+      - treatment effect
+      - 双重差分
+      - 事件研究
+      - 工具变量
+      - 因果效应
+      - 政策冲击
+      - 面板数据
+      - 固定效应
+      - 处理效应
+  predictive:
+    description: prediction, classification, regression, and forecasting
+    cues:
+      - predict
+      - prediction
+      - classify
+      - classification
+      - forecast
+      - forecasting
+      - score risk
+      - default probability
+      - nowcast
+      - 预测
+      - 分类
+      - 预警
+      - 打分
+      - 风险识别
+      - 风险预测
+      - 违约概率
+  configurational:
+    description: equifinality, conjunctural causation, and set-theoretic logic
+    cues:
+      - configuration
+      - configurations
+      - equifinality
+      - qca
+      - fsqca
+      - truth table
+      - conjunctural
+      - recipe
+      - 组态
+      - 构型
+      - 多重路径
+      - 真值表
+      - 联合因果
+      - 配置
+  necessity:
+    description: necessary-condition logic and threshold requirements
+    cues:
+      - necessary condition
+      - necessary conditions
+      - necessity
+      - prerequisite
+      - prerequisites
+      - bottleneck
+      - ceiling line
+      - nca
+      - threshold
+      - 必要条件
+      - 前提条件
+      - 门槛
+      - 瓶颈
+      - 天花板线
+  relational:
+    description: descriptive network structure and community analysis
+    cues:
+      - network centrality
+      - community
+      - communities
+      - centrality
+      - community detection
+      - modularity
+      - board interlock
+      - ownership network
+      - brokerage
+      - k core
+      - louvain
+      - 网络中心性
+      - 社区发现
+      - 中心性
+      - 模块度
+      - 董事连锁
+      - 所有权网络
+      - 中介位置
+      - k核
+  graph_prediction:
+    description: graph learning, node prediction, and link prediction
+    cues:
+      - gnn
+      - graph neural network
+      - node classification
+      - predict links
+      - predict link
+      - link prediction
+      - graph representation
+      - graphsage
+      - gcn
+      - gat
+      - heterogeneous graph
+      - 图神经网络
+      - 节点分类
+      - 链路预测
+      - 图表示
+      - 异质图
+  text_mining:
+    description: text mining, disclosure analysis, and report mining
+    cues:
+      - text mining
+      - disclosure text
+      - annual report
+      - esg report
+      - greenwashing
+      - extract
+      - retrieval
+      - retrieve
+      - information extraction
+      - sequence labeling
+      - finbert
+      - bert
+      - classify text
+      - 文本挖掘
+      - 披露文本
+      - 年报
+      - ESG报告
+      - 漂绿
+      - 文本分类
+      - 信息抽取
+      - 报告挖掘
+  anomaly_detection:
+    description: anomaly, outlier, or fraud detection
+    cues:
+      - anomaly
+      - anomalous
+      - outlier
+      - fraud detection
+      - one class
+      - isolation forest
+      - 异常
+      - 异常检测
+      - 离群
+      - 欺诈检测
+  mixed_method:
+    description: explicit integration of quantitative and qualitative evidence
+    cues:
+      - mixed method
+      - mixed-method
+      - triangulate
+      - synthesis
+      - integrate interview
+      - combine qualitative
+      - interview
+      - qualitative
+      - 混合方法
+      - 三角互证
+      - 综合证据
+      - 访谈
+      - 定性结合
+  exploratory_unsupervised:
+    description: unsupervised structure discovery
+    cues:
+      - cluster
+      - clusters
+      - clustering
+      - latent clusters
+      - latent groups
+      - segmentation
+      - unsupervised
+      - pca
+      - dimensionality reduction
+      - 聚类
+      - 潜在类别
+      - 分群
+      - 无监督
+      - 降维
+data_type_cues:
+  panel_data:
+    - panel data
+    - firm-year
+    - longitudinal
+    - two-way fixed effects
+    - fixed effects
+    - random effects
+    - 面板数据
+    - 企业年度
+    - 长期跟踪
+    - 双向固定效应
+    - 固定效应
+    - 随机效应
+  cross_sectional_tabular:
+    - tabular
+    - firm characteristics
+    - financial ratios
+    - governance variables
+    - 表格
+    - 财务比率
+    - 公司特征
+    - 治理变量
+  time_series:
+    - time series
+    - monthly
+    - weekly
+    - daily
+    - quarterly
+    - horizon
+    - sequence
+    - 时间序列
+    - 月度
+    - 周度
+    - 日度
+    - 季度
+    - 序列
+  text_corpus:
+    - text
+    - report
+    - reports
+    - filing
+    - filings
+    - narrative
+    - document
+    - documents
+    - annual report
+    - annual reports
+    - esg report
+    - esg reports
+    - 文本
+    - 报告
+    - 年报
+    - ESG报告
+    - 文档
+  document_images:
+    - scanned
+    - scanned filings
+    - image
+    - pdf image
+    - document image
+    - satellite
+    - remote sensing
+    - layout
+    - 扫描版
+    - 图像
+    - 影像
+    - 版面
+    - 遥感
+  edge_list:
+    - edge list
+    - network
+    - graph
+    - tie
+    - relation
+    - relations
+    - interlock
+    - ownership network
+    - 边列表
+    - 网络
+    - 图
+    - 关系
+    - 连锁
+    - 所有权网络
+  graph:
+    - graph neural network
+    - heterogeneous graph
+    - homogeneous graph
+    - node classification
+    - link prediction
+    - 图神经网络
+    - 异质图
+    - 同质图
+    - 节点分类
+    - 链路预测
+output_style_cues:
+  general_research_report:
+    - report
+    - explain
+    - study
+    - analysis
+    - 报告
+    - 研究
+    - 分析
+    - 说明
+  coefficient_table:
+    - coefficient
+    - odds ratio
+    - marginal effect
+    - hypothesis test
+    - 回归系数
+    - 系数表
+    - 边际效应
+    - 假设检验
+  forecast_dashboard:
+    - forecast
+    - prediction interval
+    - horizon
+    - benchmark forecast
+    - 预测
+    - 预测区间
+    - 基准预测
+  network_report:
+    - centrality
+    - community
+    - modularity
+    - network report
+    - 中心性
+    - 社区
+    - 模块度
+    - 网络报告
+  case_configurations:
+    - truth table
+    - configuration
+    - solution term
+    - 真值表
+    - 组态
+    - 解项
+  necessity_bottleneck:
+    - bottleneck
+    - necessary condition
+    - ceiling line
+    - 瓶颈
+    - 必要条件
+    - 天花板线
+  model_card:
+    - auc
+    - f1
+    - shap
+    - feature importance
+    - confusion matrix
+    - 模型卡
+    - 特征重要性
+    - 混淆矩阵
+  mixed_method_brief:
+    - triangulate
+    - synthesis
+    - integrate findings
+    - 三角互证
+    - 综合发现
+flags:
+  interpretability:
+    - interpretable
+    - interpretability
+    - coefficient
+    - hypothesis
+    - explain
+    - transparent
+    - 可解释
+    - 可解释性
+    - 系数
+    - 假设
+    - 透明
+  deep_learning:
+    - deep learning
+    - neural network
+    - transformer
+    - lstm
+    - gru
+    - tcn
+    - tabnet
+    - tabtransformer
+    - temporal fusion transformer
+    - informer
+    - patchtst
+    - 深度学习
+    - 神经网络
+    - 变换器
+  mixed_method:
+    - mixed method
+    - mixed-method
+    - triangulate
+    - integrate interview
+    - combine qualitative
+    - 混合方法
+    - 三角互证
+    - 结合访谈
+  small_sample:
+    - small sample
+    - limited sample
+    - few observations
+    - n is small
+    - 小样本
+    - 样本有限
+    - 样本较少

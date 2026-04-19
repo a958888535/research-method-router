@@ -1,0 +1,325 @@
+version: 1
+presets:
+  - preset_id: econ_effect_cross_section
+    family: econometrics
+    title: Cross-sectional effect analysis
+    summary: Use an interpretable cross-sectional regression baseline for coefficient-focused firm-level studies.
+    task_families: [explanatory]
+    data_types: [cross_sectional_tabular]
+    prompt_cues: [effect, impact, influence, explain, coefficient, hypothesis, regression]
+    estimator_preferences: [ols, logit, quantile_regression]
+    runtime_estimator: ols
+    pipeline_name: regression
+    pipeline_variant: explanatory_regression
+    execution_mode: runnable
+    required_inputs: [target_column, predictor_columns]
+    optional_inputs: [control_variables, sample_filters]
+    native_estimators: [ols, logit, logistic_regression, probit, quantile_regression]
+    mapped_estimators: [tobit, pooled_ols, random_effects, iv_2sls]
+    guidance_only_estimators: [fama_macbeth]
+
+  - preset_id: econ_panel_effect_analysis
+    family: econometrics
+    title: Panel effect analysis
+    summary: Use panel regression baselines and prefer fixed-effects designs when entity and time identifiers are available.
+    task_families: [explanatory, causal_panel]
+    data_types: [panel_data]
+    prompt_cues: [panel, fixed effects, firm-year, two-way fixed effects]
+    estimator_preferences: [fixed_effects, two_way_fixed_effects, ols]
+    runtime_estimator: fixed_effects
+    pipeline_name: regression
+    pipeline_variant: panel_effects
+    execution_mode: runnable
+    required_inputs: [target_column, entity_column, time_column]
+    optional_inputs: [control_variables, treatment_column]
+    native_estimators: [fixed_effects, two_way_fixed_effects]
+    mapped_estimators: [random_effects, first_difference, logistic_regression]
+    guidance_only_estimators: [iv_2sls, fama_macbeth]
+
+  - preset_id: econ_policy_impact
+    family: econometrics
+    title: Policy impact baseline
+    summary: Start from a DID or event-study style baseline and normalize underspecified policy-shock requests to a stable panel scaffold.
+    task_families: [causal_panel]
+    data_types: [panel_data]
+    prompt_cues: [did, diff in diff, difference in differences, policy shock, event study]
+    estimator_preferences: [did_event_study_baseline, fixed_effects]
+    runtime_estimator: did_event_study_baseline
+    pipeline_name: regression
+    pipeline_variant: did_event_study
+    execution_mode: runnable
+    required_inputs: [target_column, entity_column, time_column]
+    optional_inputs: [treatment_column, post_period_column]
+    native_estimators: [did_event_study_baseline, fixed_effects]
+    mapped_estimators: [did, event_study]
+    guidance_only_estimators: [iv_2sls]
+
+  - preset_id: econ_time_series_forecast
+    family: econometrics
+    title: Transparent time-series baseline
+    summary: Use an interpretable ARIMA or SARIMAX-style baseline before heavier forecasting models.
+    task_families: [predictive]
+    data_types: [time_series]
+    prompt_cues: [arima, sarimax, transparent baseline, monthly baseline, time series]
+    estimator_preferences: [arima_sarimax_baseline]
+    runtime_estimator: arima_sarimax_baseline
+    pipeline_name: regression
+    pipeline_variant: time_series_baseline
+    execution_mode: runnable
+    required_inputs: [target_column, time_column]
+    optional_inputs: [entity_column, exogenous_columns]
+    native_estimators: [arima_sarimax_baseline]
+    mapped_estimators: [arima, sarimax]
+    guidance_only_estimators: [var, vecm, garch]
+
+  - preset_id: ml_financial_distress_prediction
+    family: classical_ml
+    title: Financial distress prediction baseline
+    summary: Use a cheap-first tabular prediction stack for distress or default studies.
+    task_families: [predictive]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [distress, default, bankruptcy]
+    estimator_preferences: [logistic_or_linear_regression, random_forest, xgboost_or_gradient_boosting]
+    runtime_estimator: baseline_plus_tree
+    pipeline_name: tabular_prediction
+    pipeline_variant: supervised_prediction
+    execution_mode: runnable
+    required_inputs: [target_column, predictor_columns]
+    optional_inputs: [time_column, entity_column]
+    native_estimators: [baseline_plus_tree, random_forest, logistic_or_linear_regression]
+    mapped_estimators: [xgboost, lightgbm, catboost, xgboost_or_gradient_boosting]
+    guidance_only_estimators: []
+
+  - preset_id: ml_general_tabular_prediction
+    family: classical_ml
+    title: General tabular prediction baseline
+    summary: Use linear and tree baselines for generic supervised tabular prediction tasks.
+    task_families: [predictive]
+    data_types: [cross_sectional_tabular, panel_data, time_series]
+    prompt_cues: [predict, forecast, classify]
+    estimator_preferences: [logistic_or_linear_regression, random_forest, xgboost_or_gradient_boosting]
+    runtime_estimator: baseline_plus_tree
+    pipeline_name: tabular_prediction
+    pipeline_variant: supervised_prediction
+    execution_mode: runnable
+    required_inputs: [target_column, predictor_columns]
+    optional_inputs: [entity_column, time_column]
+    native_estimators: [baseline_plus_tree, random_forest, logistic_or_linear_regression]
+    mapped_estimators: [xgboost, lightgbm, catboost, xgboost_or_gradient_boosting]
+    guidance_only_estimators: []
+
+  - preset_id: ml_structure_clustering
+    family: classical_ml
+    title: Unsupervised clustering study
+    summary: Use stable clustering baselines for latent firm grouping and exploratory structure discovery.
+    task_families: [exploratory_unsupervised]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [cluster, clustering, latent clusters, segment]
+    estimator_preferences: [kmeans_clustering, hierarchical_clustering]
+    runtime_estimator: kmeans_clustering
+    pipeline_name: tabular_prediction
+    pipeline_variant: clustering
+    execution_mode: runnable
+    required_inputs: [predictor_columns]
+    optional_inputs: [target_column, entity_column]
+    native_estimators: [kmeans_clustering, hierarchical_clustering]
+    mapped_estimators: [dbscan, spectral_clustering, pca]
+    guidance_only_estimators: [umap, tsne]
+
+  - preset_id: ml_anomaly_scan
+    family: classical_ml
+    title: Anomaly detection study
+    summary: Use low-cost anomaly detection baselines for suspicious or outlying firms.
+    task_families: [anomaly_detection]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [anomaly, anomalous, outlier, suspicious]
+    estimator_preferences: [isolation_forest]
+    runtime_estimator: isolation_forest
+    pipeline_name: tabular_prediction
+    pipeline_variant: anomaly_detection
+    execution_mode: runnable
+    required_inputs: [predictor_columns]
+    optional_inputs: [target_column, entity_column]
+    native_estimators: [isolation_forest]
+    mapped_estimators: [one_class_svm, local_outlier_factor]
+    guidance_only_estimators: []
+
+  - preset_id: dl_tabular_prediction
+    family: deep_learning
+    title: Tabular deep-learning baseline
+    summary: Use a lightweight tabular deep-learning scaffold and normalize heavier tabular DL requests to stable runtime choices.
+    task_families: [predictive, anomaly_detection]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [tabnet, tabtransformer, ft-transformer, saint, mlp, deep learning]
+    estimator_preferences: [torch_tabular_mlp]
+    runtime_estimator: torch_tabular_mlp
+    pipeline_name: deep_learning
+    pipeline_variant: tabular_deep_learning
+    execution_mode: runnable
+    required_inputs: [target_column, predictor_columns]
+    optional_inputs: [entity_column]
+    native_estimators: [torch_tabular_mlp]
+    mapped_estimators: [tabnet, tabtransformer, ft_transformer, saint, mlp]
+    guidance_only_estimators: [vae, autoencoder]
+
+  - preset_id: dl_sequence_forecast
+    family: deep_learning
+    title: Sequence forecasting baseline
+    summary: Use a stable sequence-model scaffold for temporal forecasting requests.
+    task_families: [predictive]
+    data_types: [time_series]
+    prompt_cues: [lstm, gru, tcn, seq2seq, deepar, tft, informer, patchtst, forecast]
+    estimator_preferences: [torch_lstm]
+    runtime_estimator: torch_lstm
+    pipeline_name: deep_learning
+    pipeline_variant: sequence_forecast
+    execution_mode: runnable
+    required_inputs: [target_column, entity_column, time_column]
+    optional_inputs: [sequence_window]
+    native_estimators: [torch_lstm]
+    mapped_estimators: [gru, tcn, seq2seq, deepar, patchtst, informer, autoformer, tft]
+    guidance_only_estimators: [mamba, diffusion]
+
+  - preset_id: nlp_disclosure_text_classification
+    family: nlp_document_ai
+    title: Disclosure text classification
+    summary: Use a sparse-feature text-classification baseline and keep transformer requests as escalation metadata.
+    task_families: [predictive, text_mining]
+    data_types: [text_corpus]
+    prompt_cues: [classify, classification, greenwashing, sentiment]
+    estimator_preferences: [tfidf_logistic_regression, finbert]
+    runtime_estimator: tfidf_logistic_regression
+    pipeline_name: text_classification
+    pipeline_variant: text_classification
+    execution_mode: runnable
+    required_inputs: [text_column, label_column]
+    optional_inputs: [document_id_column, entity_column, date_column]
+    native_estimators: [tfidf_logistic_regression]
+    mapped_estimators: [finbert, bert, roberta, deberta, longformer]
+    guidance_only_estimators: [layoutlm]
+
+  - preset_id: nlp_disclosure_retrieval_setup
+    family: nlp_document_ai
+    title: Disclosure retrieval and extraction setup
+    summary: Use a lightweight retrieval baseline over prepared text chunks for retrieval, reranking, and extraction-oriented requests.
+    task_families: [text_mining]
+    data_types: [text_corpus, document_images]
+    prompt_cues: [retrieve, retrieval, rerank, extract, extraction, information extraction, similarity search]
+    estimator_preferences: [tfidf_sparse_retrieval, sentence_transformer_embeddings]
+    runtime_estimator: tfidf_sparse_retrieval
+    pipeline_name: text_retrieval
+    pipeline_variant: retrieval
+    execution_mode: runnable
+    required_inputs: [text_column]
+    optional_inputs: [document_id_column, label_column]
+    native_estimators: [tfidf_sparse_retrieval]
+    mapped_estimators: [sentence_transformer_embeddings, cross_encoder_reranker_hooks]
+    guidance_only_estimators: [layoutlm]
+
+  - preset_id: qca_configuration_paths
+    family: configurational_qca
+    title: QCA configuration study
+    summary: Build a configurational analysis package for equifinality studies with calibrated sets and truth tables.
+    task_families: [configurational, mixed_method]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [fsqca, qca, configuration, equifinality, truth table]
+    estimator_preferences: [fsQCA, csQCA, mvQCA]
+    runtime_estimator: fsQCA
+    pipeline_name: configurational_qca
+    pipeline_variant: fsQCA
+    execution_mode: runnable
+    required_inputs: [target_column, condition_columns]
+    optional_inputs: [calibration_thresholds]
+    native_estimators: [fsQCA, csQCA, mvQCA]
+    mapped_estimators: [tQCA]
+    guidance_only_estimators: []
+
+  - preset_id: nca_threshold_scan
+    family: necessity_nca
+    title: Necessary-condition scan
+    summary: Build an NCA-style package for threshold and prerequisite-condition questions.
+    task_families: [necessity]
+    data_types: [cross_sectional_tabular, panel_data]
+    prompt_cues: [nca, necessary condition, bottleneck, threshold]
+    estimator_preferences: [ceiling_line_baseline, bottleneck_table]
+    runtime_estimator: ceiling_line_baseline
+    pipeline_name: necessity_nca
+    pipeline_variant: ceiling_line_baseline
+    execution_mode: runnable
+    required_inputs: [target_column, condition_columns]
+    optional_inputs: [robustness_conditions]
+    native_estimators: [ceiling_line_baseline, bottleneck_table]
+    mapped_estimators: []
+    guidance_only_estimators: []
+
+  - preset_id: sna_centrality_community
+    family: social_network_analysis
+    title: Centrality and community study
+    summary: Build a descriptive network-analysis package for centrality and community-detection questions.
+    task_families: [relational, exploratory_unsupervised]
+    data_types: [edge_list, graph]
+    prompt_cues: [centrality, community, louvain, leiden, pagerank, board interlock]
+    estimator_preferences: [centrality_community, centrality, community]
+    runtime_estimator: centrality_community
+    pipeline_name: social_network_analysis
+    pipeline_variant: centrality_community
+    execution_mode: runnable
+    required_inputs: [edge_list]
+    optional_inputs: [weight_column, time_column]
+    native_estimators: [centrality_community, centrality, community, ego_network]
+    mapped_estimators: [louvain, leiden, girvan_newman, k_core]
+    guidance_only_estimators: [brokerage_scaffold]
+
+  - preset_id: gnn_link_prediction
+    family: graph_learning
+    title: Graph learning baseline
+    summary: Build a graph-learning package for predictive graph tasks while keeping advanced heterogeneous models as explicit escalations.
+    task_families: [graph_prediction, predictive]
+    data_types: [graph, edge_list]
+    prompt_cues: [link prediction, node classification, gnn, gcn, graphsage]
+    estimator_preferences: [link_prediction, heuristic_link_prediction, gcn]
+    runtime_estimator: link_prediction
+    pipeline_name: graph_learning
+    pipeline_variant: link_prediction
+    execution_mode: runnable
+    required_inputs: [edge_list]
+    optional_inputs: [node_features, label_column]
+    native_estimators: [link_prediction]
+    mapped_estimators: [heuristic_link_prediction, gcn, graphsage, gat]
+    guidance_only_estimators: [han, hgt, rgcn, node_classification, graph_classification]
+
+  - preset_id: vision_document_layout
+    family: vision_document
+    title: Document-layout detection
+    summary: Build a simple document-vision package when scanned pages or page-image manifests are the core input.
+    task_families: [predictive, text_mining]
+    data_types: [document_images]
+    prompt_cues: [scanned filing, document image, table region, signature block, layout]
+    estimator_preferences: [layout, region]
+    runtime_estimator: layout
+    pipeline_name: vision_document
+    pipeline_variant: layout
+    execution_mode: runnable
+    required_inputs: [document_id_column, page_id_column, image_path_column]
+    optional_inputs: [label_column]
+    native_estimators: [layout, region]
+    mapped_estimators: [heuristic_region_detector, page_level_classification]
+    guidance_only_estimators: [vit, swin]
+
+  - preset_id: mixed_method_alignment
+    family: mixed_method_synthesis
+    title: Mixed-method alignment brief
+    summary: Build a lightweight mixed-method synthesis package that checks cross-modal entity alignment before deeper integration.
+    task_families: [mixed_method]
+    data_types: [cross_sectional_tabular, panel_data, text_corpus, document_images]
+    prompt_cues: [mixed method, triangulation, synthesis, interview]
+    estimator_preferences: [cross_modal_synthesis_brief]
+    runtime_estimator: cross_modal_synthesis_brief
+    pipeline_name: mixed_method_synthesis
+    pipeline_variant: cross_modal_alignment
+    execution_mode: runnable
+    required_inputs: [at_least_two_modalities]
+    optional_inputs: [entity_column, label_column]
+    native_estimators: [cross_modal_synthesis_brief]
+    mapped_estimators: []
+    guidance_only_estimators: []
