@@ -20,8 +20,10 @@ method_families:
       - GLS
       - GLSAR
       - logistic_regression
+      - logit
       - probit
       - tobit
+      - tobit_scaffold
       - quantile_regression
       - pooled_ols
       - fixed_effects
@@ -32,8 +34,10 @@ method_families:
       - IV_2SLS
       - DID
       - event_study
+      - did_event_study_baseline
       - ARIMA
       - SARIMAX
+      - arima_sarimax_baseline
       - VAR
       - VECM
       - GARCH
@@ -140,6 +144,7 @@ method_families:
     methods:
       - NCA
       - ceiling_line_analysis
+      - ceiling_line_baseline
       - effect_size
       - bottleneck_table
       - necessary_but_not_sufficient_logic
@@ -188,6 +193,7 @@ method_families:
       - 异常检测
     methods:
       - linear_regression
+      - logistic_or_linear_regression
       - ridge
       - lasso
       - elastic_net
@@ -202,10 +208,13 @@ method_families:
       - XGBoost
       - LightGBM
       - CatBoost
+      - xgboost_or_gradient_boosting
+      - baseline_plus_tree
       - SVM
       - SVR
       - gaussian_process_scaffold
       - k_means
+      - kmeans_clustering
       - hierarchical_clustering
       - DBSCAN
       - spectral_clustering
@@ -270,33 +279,43 @@ method_families:
       - 图像模型
     methods:
       - MLP
+      - torch_tabular_mlp
       - residual_MLP_scaffold
       - TabNet
       - TabTransformer
       - FT_Transformer
       - SAINT
       - tabular_autoencoder
+      - autoencoder
       - tabular_VAE
+      - vae
       - temporal_CNN
       - vanilla_RNN
       - LSTM
+      - torch_lstm
       - GRU
       - TCN
       - seq2seq_attention
+      - seq2seq
       - DeepAR
       - N_BEATS
       - N_HiTS
       - Temporal Fusion Transformer
+      - tft
       - Informer
       - Autoformer_scaffold
+      - autoformer
       - PatchTST
       - Mamba_placeholder
+      - mamba
       - diffusion_placeholder
+      - diffusion
     supported_tasks:
       - predictive
       - anomaly_detection
     supported_data_types:
       - cross_sectional_tabular
+      - panel_data
       - time_series
     interpretability_level: low
     prediction_orientation: high
@@ -351,7 +370,9 @@ method_families:
       - Longformer
       - FinBERT
       - sentence_transformer_embeddings
+      - tfidf_sparse_retrieval
       - cross_encoder_reranker_hooks
+      - tfidf_logistic_regression
       - LayoutLM
     supported_tasks:
       - text_mining
@@ -423,6 +444,10 @@ method_families:
       - modularity
       - partition_quality
       - ego_networks
+      - ego_network
+      - centrality
+      - community
+      - centrality_community
       - brokerage_scaffold
     supported_tasks:
       - relational
@@ -477,6 +502,12 @@ method_families:
       - HeteroConv
       - GAE
       - VGAE
+      - link_prediction
+      - heuristic_link_prediction
+      - node_classification_scaffold
+      - node_classification
+      - graph_classification_scaffold
+      - graph_classification
     supported_tasks:
       - graph_prediction
       - predictive
@@ -526,6 +557,10 @@ method_families:
       - EfficientNet
       - ViT
       - Swin
+      - layout
+      - region
+      - heuristic_region_detector
+      - page_level_classification
     supported_tasks:
       - text_mining
       - predictive
@@ -570,6 +605,7 @@ method_families:
       - convergent_parallel_design
       - embedded_design
       - qualitative_quantitative_integration
+      - cross_modal_synthesis_brief
     supported_tasks:
       - mixed_method
     supported_data_types:

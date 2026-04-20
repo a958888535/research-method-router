@@ -13,8 +13,14 @@ from utils.graph import maybe_build_edge_list
 
 
 def _write_csv(path: Path, rows: list[dict[str, object]]) -> None:
-    frame = pd.DataFrame(rows)
-    frame.to_csv(path, index=False, encoding="utf-8-sig")
+    try:
+        frame = pd.DataFrame(rows)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        frame.to_csv(path, index=False, encoding="utf-8-sig")
+    except PermissionError as exc:
+        raise PermissionError(f"Cannot write CSV to {path}: permission denied") from exc
+    except OSError as exc:
+        raise OSError(f"Cannot write CSV to {path}: {exc}") from exc
 
 
 def _write_optional_csv(path: Path, rows: list[dict[str, object]]) -> None:
@@ -83,7 +89,12 @@ def _write_preprocess_report(bundle: PreparedDatasetBundle) -> None:
         chunk_frame = pd.read_csv(chunks_path)
         lines.extend([f"Text chunks: {len(chunk_frame)}", ""])
 
-    (bundle.output_dir / "preprocess_report.md").write_text("\n".join(lines), encoding="utf-8")
+    try:
+        (bundle.output_dir / "preprocess_report.md").write_text("\n".join(lines), encoding="utf-8")
+    except PermissionError as exc:
+        raise PermissionError(f"Cannot write preprocess report to {bundle.output_dir}: permission denied") from exc
+    except OSError as exc:
+        raise OSError(f"Cannot write preprocess report to {bundle.output_dir}: {exc}") from exc
 
 
 def _split_recommendation_rows(bundle: PreparedDatasetBundle) -> list[dict[str, object]]:

@@ -2,7 +2,7 @@ version: 1
 selection_policy:
   fallback_family: econometrics
   shortlist_limit: 3
-  ambiguity_gap: 2.0
+  ambiguity_gap: 3.0
   minimum_positive_score: 1.0
   bonus_rules:
     explicit_family_match: 12.0

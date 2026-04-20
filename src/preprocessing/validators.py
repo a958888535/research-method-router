@@ -11,7 +11,7 @@ MISSING_TEXT_VALUES = {"", "na", "n/a", "null", "none", "nan", "missing"}
 
 def normalize_column_name(name: str) -> str:
     value = re.sub(r"\s+", " ", str(name).strip()).casefold()
-    value = re.sub(r"[^\w\u3400-\u9fff]+", "_", value)
+    value = re.sub(r"[^\w\u4e00-\U0009ffff]+", "_", value)
     value = re.sub(r"_+", "_", value).strip("_")
     return value or "column"
 

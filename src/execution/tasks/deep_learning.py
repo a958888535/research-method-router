@@ -308,19 +308,25 @@ def _torch_train_lstm(package_dir: Path, config: dict[str, object]) -> tuple[pd.
     torch.manual_seed(42)
 
     class LSTMForecaster(nn.Module):
-        def __init__(self, input_size: int) -> None:
+        def __init__(self, input_size: int, dropout: float = 0.2) -> None:
             super().__init__()
             self.lstm = nn.LSTM(input_size=input_size, hidden_size=32, batch_first=True)
+            self.dropout = nn.Dropout(dropout)
             self.head = nn.Linear(32, 1)
 
         def forward(self, inputs: torch.Tensor) -> torch.Tensor:
             outputs, _ = self.lstm(inputs)
-            return self.head(outputs[:, -1, :])
+            return self.head(self.dropout(outputs[:, -1, :]))
 
     model = LSTMForecaster(X_train.shape[2])
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=1e-4)
     loss_fn = nn.MSELoss()
     history_rows: list[dict[str, float | int | str]] = []
+
+    best_val_loss = float("inf")
+    patience_counter = 0
+    patience = 5
+    y_test_tensor = torch.tensor(y_test.reshape(-1, 1), dtype=torch.float32)
 
     for epoch in range(1, 41):
         model.train()
@@ -329,7 +335,28 @@ def _torch_train_lstm(package_dir: Path, config: dict[str, object]) -> tuple[pd.
         loss = loss_fn(prediction, y_train)
         loss.backward()
         optimizer.step()
-        history_rows.append({"epoch": epoch, "loss": round(float(loss.item()), 6), "backend": "torch_lstm"})
+
+        model.eval()
+        with torch.no_grad():
+            val_prediction = model(X_test)
+            val_loss = loss_fn(val_prediction, y_test_tensor)
+
+        history_rows.append(
+            {
+                "epoch": epoch,
+                "loss": round(float(loss.item()), 6),
+                "val_loss": round(float(val_loss.item()), 6),
+                "backend": "torch_lstm",
+            }
+        )
+
+        if val_loss.item() < best_val_loss:
+            best_val_loss = val_loss.item()
+            patience_counter = 0
+        else:
+            patience_counter += 1
+            if patience_counter >= patience:
+                break
 
     model.eval()
     with torch.no_grad():

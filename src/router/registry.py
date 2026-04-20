@@ -4,14 +4,11 @@ from dataclasses import dataclass
 from typing import Any
 
 from router.intent import normalize_text
+from router.utils import contains_word, is_cjk
 
 
 def normalize_token(token: str) -> str:
     return normalize_text(token)
-
-
-def _contains_cjk(text: str) -> bool:
-    return any("\u3400" <= char <= "\u9fff" for char in text)
 
 
 @dataclass(slots=True)
@@ -66,14 +63,14 @@ class MethodRegistry:
                 normalized = normalize_token(token)
                 if not normalized:
                     continue
-                if _contains_cjk(normalized):
+                if is_cjk(normalized):
                     token_matches = normalized in normalized_prompt
                 elif " " not in normalized and len(normalized) <= 4:
                     # CJK prompts have no spaces around short abbreviations (qca, esg, nca…)
-                    if _contains_cjk(normalized_prompt):
+                    if is_cjk(normalized_prompt):
                         token_matches = normalized in normalized_prompt
                     else:
-                        token_matches = f" {normalized} " in f" {normalized_prompt} "
+                        token_matches = contains_word(normalized_prompt, normalized)
                 else:
                     token_matches = normalized in normalized_prompt
                 if token_matches:

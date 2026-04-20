@@ -5,6 +5,7 @@ from typing import Any
 
 from router.intent import normalize_text
 from router.models import RequestedEstimatorSupport
+from router.utils import contains_word
 
 
 def _normalize_token(value: str | None) -> str:
@@ -30,21 +31,6 @@ class ResearchPreset:
     native_estimators: list[str] = field(default_factory=list)
     mapped_estimators: list[str] = field(default_factory=list)
     guidance_only_estimators: list[str] = field(default_factory=list)
-
-
-def _contains_cjk(text: str) -> bool:
-    return any("\u3400" <= char <= "\u9fff" for char in text)
-
-
-def _contains(normalized_prompt: str, cue: str) -> bool:
-    normalized_cue = _normalize_token(cue)
-    if not normalized_cue:
-        return False
-    if _contains_cjk(normalized_cue):
-        return normalized_cue in normalized_prompt
-    if " " not in normalized_cue and len(normalized_cue) <= 4:
-        return f" {normalized_cue} " in f" {normalized_prompt} "
-    return normalized_cue in normalized_prompt
 
 
 def _normalize_runtime_estimator(
@@ -221,7 +207,7 @@ class TaskPresetLibrary:
             if "edge_list" in data_types and "edge_list" in preset.data_types:
                 score += 4
 
-            cue_matches = sum(1 for cue in preset.prompt_cues if _contains(normalized_prompt, cue))
+            cue_matches = sum(1 for cue in preset.prompt_cues if contains_word(normalized_prompt, cue))
             score += cue_matches * 4
 
             if preset.execution_mode == "runnable":

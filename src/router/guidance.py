@@ -10,6 +10,12 @@ from router.models import (
     WorkflowMode,
 )
 from router.registry import MethodRegistry, normalize_token
+from router.guidance_constants import (
+    RECOMMENDED_ESTIMATORS,
+    SETUP_QUESTIONS,
+    FAMILY_SETUP_STEPS,
+    DEFAULT_SETUP_QUESTIONS,
+)
 
 
 def infer_specification_level(
@@ -125,41 +131,23 @@ def recommended_estimators_for_family(
         if explicit_models:
             return list(OrderedDict.fromkeys(explicit_models))[:3]
 
-    if family == "econometrics":
-        if "panel_data" in data_types or task_family == "causal_panel":
-            return ["fixed_effects", "did_event_study_baseline", "two_way_fixed_effects"]
-        if "time_series" in data_types:
-            return ["arima_sarimax_baseline", "ols", "fixed_effects_if_panel_extension"]
-        return ["ols", "logit", "quantile_regression"]
-    if family == "classical_ml":
-        if task_family == "exploratory_unsupervised":
-            return ["kmeans_clustering", "hierarchical_clustering"]
-        if task_family == "anomaly_detection":
-            return ["isolation_forest", "local_outlier_factor"]
-        return ["logistic_or_linear_regression", "random_forest", "xgboost_or_gradient_boosting"]
-    if family == "deep_learning":
-        if "text_corpus" in data_types:
-            return ["torch_text_mlp", "FinBERT_if_large_labeled_corpus"]
-        if "time_series" in data_types:
-            return ["torch_lstm", "patchtst_if_requested"]
-        return ["torch_tabular_mlp", "tabnet_if_requested"]
-    if family == "nlp_document_ai":
-        if task_family == "text_mining":
-            return ["tfidf_sparse_retrieval", "sentence_transformer_embeddings"]
-        return ["tfidf_logistic_regression", "FinBERT_if_large_labeled_corpus"]
-    if family == "configurational_qca":
-        return ["fsQCA", "csQCA", "mvQCA"]
-    if family == "necessity_nca":
-        return ["ceiling_line_baseline", "bottleneck_table"]
-    if family == "social_network_analysis":
-        return ["centrality_community", "centrality", "community"]
-    if family == "graph_learning":
-        return ["link_prediction", "gcn", "graphsage"]
-    if family == "vision_document":
-        return ["layout", "region", "page_level_classification"]
-    if family == "mixed_method_synthesis":
-        return ["cross_modal_synthesis_brief"]
-    return []
+    family_map = RECOMMENDED_ESTIMATORS.get(family)
+    if family_map is None:
+        return []
+
+    if "panel_data" in data_types or task_family == "causal_panel":
+        return family_map.get("panel_data", family_map["default"])
+    if "time_series" in data_types:
+        return family_map.get("time_series", family_map["default"])
+    if "text_corpus" in data_types:
+        return family_map.get("text_corpus", family_map["default"])
+    if task_family == "exploratory_unsupervised":
+        return family_map.get("exploratory_unsupervised", family_map["default"])
+    if task_family == "anomaly_detection":
+        return family_map.get("anomaly_detection", family_map["default"])
+    if task_family == "text_mining":
+        return family_map.get("text_mining", family_map["default"])
+    return family_map["default"]
 
 
 def setup_questions_for_family(

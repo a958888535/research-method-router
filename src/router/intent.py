@@ -6,6 +6,7 @@ from typing import Any
 
 from router.hints import RouteContextHints
 from router.models import IntentProfile, RouteStatus
+from router.utils import contains_word, is_cjk
 
 
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
@@ -14,10 +15,6 @@ _LATIN_RE = re.compile(r"[a-z]")
 
 def _is_cjk(char: str) -> bool:
     return bool(_CJK_RE.match(char))
-
-
-def _contains_cjk(text: str) -> bool:
-    return bool(_CJK_RE.search(text))
 
 
 def normalize_text(text: str) -> str:
@@ -51,21 +48,11 @@ def _normalize_cue(cue: str) -> str:
     return normalize_text(cue)
 
 
-def _contains(normalized_text: str, normalized_cue: str) -> bool:
-    if not normalized_cue:
-        return False
-    if _contains_cjk(normalized_cue):
-        return normalized_cue in normalized_text
-    if " " not in normalized_cue and len(normalized_cue) <= 4:
-        return f" {normalized_cue} " in f" {normalized_text} "
-    return normalized_cue in normalized_text
-
-
 def _matching_cues(normalized_text: str, cues: list[str]) -> list[str]:
     matches = []
     for cue in cues:
         normalized_cue = _normalize_cue(cue)
-        if _contains(normalized_text, normalized_cue):
+        if contains_word(normalized_text, normalized_cue):
             matches.append(cue)
     return matches
 
