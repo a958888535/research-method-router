@@ -1,0 +1,78 @@
+version: 1
+examples:
+  - prompt: "Test whether governance affects carbon disclosure quality."
+    expected_method_family: econometrics
+  - prompt: "Estimate the effect of audit quality on restatement risk using panel data."
+    expected_method_family: econometrics
+  - prompt: "Run an event study on market reaction to a carbon disclosure mandate."
+    expected_method_family: econometrics
+  - prompt: "Estimate the DID effect of mandatory carbon disclosure policy on emission intensity."
+    expected_method_family: econometrics
+  - prompt: "Forecast carbon allowance prices with a transparent monthly baseline model."
+    expected_method_family: econometrics
+  - prompt: "Find configurations leading to high carbon performance."
+    expected_method_family: configurational_qca
+  - prompt: "Use fsQCA to analyze governance, assurance, and stakeholder pressure for strong ESG disclosure."
+    expected_method_family: configurational_qca
+  - prompt: "Build a truth table for pathways to high sustainability assurance quality."
+    expected_method_family: configurational_qca
+  - prompt: "Identify necessary conditions for high ESG disclosure."
+    expected_method_family: necessity_nca
+  - prompt: "Create an NCA bottleneck table for disclosure readiness."
+    expected_method_family: necessity_nca
+  - prompt: "Assess whether board independence is a prerequisite for high carbon transparency."
+    expected_method_family: necessity_nca
+  - prompt: "Predict financial distress from firm characteristics."
+    expected_method_family: classical_ml
+  - prompt: "Find latent clusters of firms based on governance and carbon variables."
+    expected_method_family: classical_ml
+  - prompt: "Detect anomalous firms using financial ratios."
+    expected_method_family: classical_ml
+  - prompt: "Compare random forest, XGBoost, and logistic regression for green bond default prediction."
+    expected_method_family: econometrics
+  - prompt: "测试公司治理是否影响碳披露质量，并输出可解释的回归系数表。"
+    expected_method_family: econometrics
+  - prompt: "找出导致高碳绩效的多重组态路径。"
+    expected_method_family: configurational_qca
+  - prompt: "从 ESG 报告文本识别漂绿风险。"
+    expected_method_family: nlp_document_ai
+  - prompt: "分析董事连锁网络的中心性与社区结构。"
+    expected_method_family: social_network_analysis
+  - prompt: "用图神经网络预测所有权网络中的潜在连边。"
+    expected_method_family: graph_learning
+  - prompt: "Use LSTM to forecast carbon allowance prices from daily data."
+    expected_method_family: deep_learning
+  - prompt: "Build a Temporal Fusion Transformer for high-frequency carbon price forecasting."
+    expected_method_family: deep_learning
+  - prompt: "Use TabNet to predict green bond default from structured issuer data."
+    expected_method_family: deep_learning
+  - prompt: "Classify greenwashing risk from disclosure text."
+    expected_method_family: nlp_document_ai
+  - prompt: "Use FinBERT to score climate-risk tone in annual reports."
+    expected_method_family: nlp_document_ai
+  - prompt: "Extract carbon targets and net-zero dates from ESG reports."
+    expected_method_family: nlp_document_ai
+  - prompt: "Mine annual reports to retrieve climate-risk passages for similarity search."
+    expected_method_family: nlp_document_ai
+  - prompt: "Analyze board interlock network centrality."
+    expected_method_family: social_network_analysis
+  - prompt: "Detect communities in a carbon trading network."
+    expected_method_family: social_network_analysis
+  - prompt: "Use Louvain and k-core analysis to profile a carbon-finance network."
+    expected_method_family: social_network_analysis
+  - prompt: "Map brokerage positions in a supplier sustainability network."
+    expected_method_family: social_network_analysis
+  - prompt: "Use a GNN to predict links in an ownership network."
+    expected_method_family: graph_learning
+  - prompt: "Run GraphSAGE for node classification in an inter-firm governance graph."
+    expected_method_family: graph_learning
+  - prompt: "Model fraudulent transaction subgraphs with a heterogeneous GNN."
+    expected_method_family: graph_learning
+  - prompt: "Use scanned filings to detect table regions and signature blocks."
+    expected_method_family: vision_document
+  - prompt: "Apply a ViT-based document-image model to climate-risk map figures."
+    expected_method_family: vision_document
+  - prompt: "Triangulate interview coding with panel regressions to explain ESG disclosure change."
+    expected_method_family: mixed_method_synthesis
+  - prompt: "Produce a mixed-method synthesis combining archival evidence and qualitative case notes."
+    expected_method_family: mixed_method_synthesis

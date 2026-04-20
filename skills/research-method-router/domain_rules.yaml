@@ -1,0 +1,223 @@
+version: 1
+domains:
+  finance:
+    keywords:
+      - finance
+      - stock
+      - bond
+      - asset pricing
+      - financial distress
+      - market reaction
+      - return
+      - volatility
+      - credit risk
+      - allowance price
+      - 金融
+      - 股票
+      - 债券
+      - 资产定价
+      - 财务困境
+      - 市场反应
+      - 波动率
+      - 信用风险
+    preferred_variables:
+      - returns
+      - volatility
+      - leverage
+      - liquidity
+      - market capitalization
+      - analyst coverage
+    common_baselines:
+      - OLS
+      - fixed effects
+      - ARIMA
+      - gradient boosting
+    common_metrics:
+      - r_squared
+      - rmse
+      - mae
+      - auc
+      - hit_rate
+    report_style: finance_research_note
+    leakage_warnings:
+      - Guard against look-ahead bias in financial predictors and labeling windows.
+      - Verify train/test splits respect event time and release timing.
+    method_family_priors:
+      econometrics: 2.5
+      classical_ml: 1.8
+      deep_learning: 0.8
+  accounting:
+    keywords:
+      - accounting
+      - audit
+      - restatement
+      - earnings management
+      - internal control
+      - accrual
+      - assurance
+      - financial reporting
+      - 会计
+      - 审计
+      - 重述
+      - 盈余管理
+      - 内部控制
+      - 应计
+      - 财务报告
+    preferred_variables:
+      - discretionary accruals
+      - audit quality
+      - internal control weakness
+      - restatement indicator
+      - analyst following
+    common_baselines:
+      - logistic regression
+      - fixed effects
+      - random effects
+      - random forest
+    common_metrics:
+      - pseudo_r_squared
+      - auc
+      - precision
+      - recall
+    report_style: archival_accounting_style
+    leakage_warnings:
+      - Align predictors to fiscal-year disclosure timing.
+      - Separate post-outcome remediation variables from pre-outcome covariates.
+    method_family_priors:
+      econometrics: 3.0
+      classical_ml: 1.4
+      mixed_method_synthesis: 0.6
+  carbon_finance:
+    keywords:
+      - carbon finance
+      - carbon allowance
+      - emission trading
+      - carbon market
+      - carbon performance
+      - emission intensity
+      - transition risk
+      - carbon trading
+      - 碳金融
+      - 碳配额
+      - 排放交易
+      - 碳市场
+      - 碳绩效
+      - 排放强度
+      - 转型风险
+      - 碳交易
+    preferred_variables:
+      - carbon intensity
+      - allowance price
+      - verified emissions
+      - transition exposure
+      - clean investment
+    common_baselines:
+      - DID
+      - event study
+      - ARIMA
+      - graph learning
+    common_metrics:
+      - rmse
+      - mae
+      - treatment_effect
+      - modularity
+    report_style: carbon_finance_report
+    leakage_warnings:
+      - Distinguish regulatory announcement dates from compliance-period outcomes.
+      - Check whether lagged emissions variables embed future revisions.
+    method_family_priors:
+      econometrics: 2.8
+      social_network_analysis: 1.4
+      graph_learning: 1.2
+      classical_ml: 1.0
+  esg:
+    keywords:
+      - esg
+      - sustainability
+      - carbon disclosure
+      - disclosure quality
+      - greenwashing
+      - climate risk
+      - social responsibility
+      - governance
+      - annual report
+      - sustainability report
+      - 可持续
+      - 碳披露
+      - 披露质量
+      - 漂绿
+      - 气候风险
+      - 社会责任
+      - 公司治理
+      - 年报
+      - 可持续发展报告
+    preferred_variables:
+      - disclosure score
+      - assurance
+      - board independence
+      - climate target
+      - controversy score
+    common_baselines:
+      - OLS
+      - fsQCA
+      - FinBERT
+      - random forest
+    common_metrics:
+      - r_squared
+      - auc
+      - coverage
+      - consistency
+      - f1
+    report_style: esg_academic_brief
+    leakage_warnings:
+      - Avoid using post-rating controversy measures as contemporaneous predictors.
+      - Separate disclosure quantity from disclosure quality labels when training NLP models.
+    method_family_priors:
+      econometrics: 2.2
+      nlp_document_ai: 1.8
+      configurational_qca: 1.2
+      necessity_nca: 1.0
+  management_social_science:
+    keywords:
+      - management
+      - organization
+      - social science
+      - stakeholder
+      - institutional
+      - interview
+      - case study
+      - survey
+      - qualitative
+      - 管理学
+      - 组织
+      - 社会科学
+      - 利益相关者
+      - 制度环境
+      - 访谈
+      - 案例研究
+      - 问卷
+      - 定性
+    preferred_variables:
+      - stakeholder pressure
+      - legitimacy
+      - managerial attention
+      - organizational form
+    common_baselines:
+      - OLS
+      - fsQCA
+      - NCA
+      - mixed-method synthesis
+    common_metrics:
+      - r_squared
+      - consistency
+      - coverage
+      - thematic saturation
+    report_style: management_research_style
+    leakage_warnings:
+      - Do not collapse qualitatively distinct constructs into one numeric proxy without theory.
+      - Keep temporal order explicit when mixing survey, interview, and archival evidence.
+    method_family_priors:
+      econometrics: 1.8
+      configurational_qca: 2.0
+      necessity_nca: 1.3
+      mixed_method_synthesis: 1.5

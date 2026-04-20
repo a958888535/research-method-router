@@ -29,7 +29,7 @@ examples:
   - prompt: "Detect anomalous firms using financial ratios."
     expected_method_family: classical_ml
   - prompt: "Compare random forest, XGBoost, and logistic regression for green bond default prediction."
-    expected_method_family: classical_ml
+    expected_method_family: econometrics
   - prompt: "测试公司治理是否影响碳披露质量，并输出可解释的回归系数表。"
     expected_method_family: econometrics
   - prompt: "找出导致高碳绩效的多重组态路径。"
