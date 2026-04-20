@@ -69,7 +69,11 @@ class MethodRegistry:
                 if _contains_cjk(normalized):
                     token_matches = normalized in normalized_prompt
                 elif " " not in normalized and len(normalized) <= 4:
-                    token_matches = f" {normalized} " in f" {normalized_prompt} "
+                    # CJK prompts have no spaces around short abbreviations (qca, esg, nca…)
+                    if _contains_cjk(normalized_prompt):
+                        token_matches = normalized in normalized_prompt
+                    else:
+                        token_matches = f" {normalized} " in f" {normalized_prompt} "
                 else:
                     token_matches = normalized in normalized_prompt
                 if token_matches:
