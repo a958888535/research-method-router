@@ -86,10 +86,10 @@ def _infer_language_signals(normalized_text: str, intent_schema: dict[str, Any])
 
 def _infer_domain(
     normalized_text: str, domain_rules: dict[str, Any]
-) -> tuple[str, dict[str, list[str]], int]:
+) -> tuple[str | None, dict[str, list[str]], int]:
     cue_trace: dict[str, list[str]] = {}
-    best_domain = "finance"
-    best_score = -1
+    best_domain = None
+    best_score = 0
 
     for domain, payload in domain_rules["domains"].items():
         matches = _matching_cues(normalized_text, payload.get("keywords", []))
@@ -98,7 +98,7 @@ def _infer_domain(
             best_domain = domain
             best_score = len(matches)
 
-    return best_domain, cue_trace, max(best_score, 0)
+    return best_domain, cue_trace, best_score
 
 
 def _infer_task_family(

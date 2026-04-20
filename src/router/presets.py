@@ -32,12 +32,18 @@ class ResearchPreset:
     guidance_only_estimators: list[str] = field(default_factory=list)
 
 
+def _contains_cjk(text: str) -> bool:
+    return any("\u3400" <= char <= "\u9fff" for char in text)
+
+
 def _contains(normalized_prompt: str, cue: str) -> bool:
     normalized_cue = _normalize_token(cue)
     if not normalized_cue:
         return False
-    if any("\u3400" <= char <= "\u9fff" for char in normalized_cue):
+    if _contains_cjk(normalized_cue):
         return normalized_cue in normalized_prompt
+    if " " not in normalized_cue and len(normalized_cue) <= 4:
+        return f" {normalized_cue} " in f" {normalized_prompt} "
     return normalized_cue in normalized_prompt
 
 

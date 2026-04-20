@@ -7,13 +7,43 @@ import pandas as pd
 from execution.tasks.shared import load_tabular_data, write_json, write_markdown
 
 
+def _ragin_calibrate(series: pd.Series, a: float, b: float, c: float) -> pd.Series:
+    """
+    Ragin (2008) direct calibration using three qualitative anchors:
+      a = full non-membership (0.05 quantile)
+      b = crossover / maximum ambiguity (0.50 quantile)
+      c = full membership (0.95 quantile)
+    Returns fuzzy-set membership scores in [0, 1].
+    """
+    def _calibrate_value(x: float) -> float:
+        if x <= a:
+            return 0.0
+        if x >= c:
+            return 1.0
+        if x < b:
+            return 0.5 * ((x - a) / (b - a)) ** 2
+        return 1.0 - 0.5 * ((c - x) / (c - b)) ** 2
+
+    return series.apply(_calibrate_value)
+
+
 def _binarize_series(series: pd.Series) -> tuple[pd.Series, dict[str, object]]:
     numeric = pd.to_numeric(series, errors="coerce")
-    if numeric.notna().all():
-        threshold = float(numeric.median())
-        return (numeric >= threshold).astype(int), {
-            "method": "median_split",
-            "threshold": round(threshold, 6),
+    if numeric.notna().all() and numeric.nunique() > 2:
+        # Ragin (2008) direct calibration with 0.95 / 0.50 / 0.05 quantile anchors
+        q95 = float(numeric.quantile(0.95))
+        q50 = float(numeric.quantile(0.50))
+        q05 = float(numeric.quantile(0.05))
+        calibrated = _ragin_calibrate(numeric, q05, q50, q95)
+        threshold = 0.5
+        return (calibrated >= threshold).astype(int), {
+            "method": "ragin_direct_calibration",
+            "threshold": threshold,
+            "anchors": {
+                "full_membership_0_95": round(q95, 6),
+                "crossover_0_50": round(q50, 6),
+                "full_non_membership_0_05": round(q05, 6),
+            },
         }
     return series.astype(str).ne("").astype(int), {"method": "presence_absence", "threshold": None}
 

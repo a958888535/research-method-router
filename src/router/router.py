@@ -319,10 +319,32 @@ class MethodRouter:
                 add(family, penalty, "Request is not descriptive network analysis.")
 
         ordered = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+
+        # ── mixed-method priority override ──────────────────────────
+        # When the user explicitly signals mixed-method intent (e.g. "combine
+        # quantitative and qualitative"), mixed_method_synthesis should win
+        # over any single-method family even if that family scores higher due
+        # to strong explicit-family cues like "回归".
+        if intent.mixed_method_requested:
+            mm_score = scores.get("mixed_method_synthesis", 0.0)
+            if mm_score > 0:
+                best_family, best_score = ordered[0]
+                if best_family != "mixed_method_synthesis":
+                    # Boost mixed_method_synthesis above the current leader
+                    scores["mixed_method_synthesis"] = best_score + 1.0
+                    reasons["mixed_method_synthesis"].append(
+                        "Mixed-method flag overrides single-family preference."
+                    )
+                    ordered = sorted(
+                        scores.items(), key=lambda item: item[1], reverse=True
+                    )
+
         primary_family, primary_score = ordered[0]
 
         minimum_score = policy["minimum_positive_score"]
+        fallback_triggered = False
         if primary_score < minimum_score:
+            fallback_triggered = True
             primary_family = policy["fallback_family"]
             primary_score = minimum_score
             reasons[primary_family].append("Fallback family used because no stronger signal was present.")
@@ -339,7 +361,10 @@ class MethodRouter:
         ]
 
         warnings = list(domain_payload.get("leakage_warnings", []))
-        confidence = max(0.51, min(0.99, round(0.6 + (ambiguity_gap / 10.0), 2)))
+        if fallback_triggered:
+            confidence = max(0.51, min(0.65, round(0.6 + (ambiguity_gap / 10.0), 2)))
+        else:
+            confidence = max(0.51, min(0.99, round(0.6 + (ambiguity_gap / 10.0), 2)))
         metadata = self.registry.get(primary_family)
         workflow_mode = infer_workflow_mode(RouteStatus.READY, specification_level)
         interaction_mode = infer_interaction_mode(RouteStatus.READY, specification_level)

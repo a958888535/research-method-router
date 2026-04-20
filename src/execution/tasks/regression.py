@@ -34,8 +34,18 @@ def _prepare_regression_design(
     if estimator_name in {"fixed_effects", "two_way_fixed_effects", "did_event_study_baseline"} and entity_column:
         working = frame.copy()
         working[entity_column] = working[entity_column].astype(str)
+        # Generate n-1 entity dummies to avoid dummy variable trap
+        entity_dummies = pd.get_dummies(working[entity_column], prefix=entity_column, drop_first=True)
+        working = pd.concat([working.drop(columns=[entity_column]), entity_dummies], axis=1)
         if time_column and estimator_name in {"two_way_fixed_effects", "did_event_study_baseline", "fixed_effects"}:
             working[time_column] = working[time_column].astype(str)
+            if estimator_name in {"two_way_fixed_effects", "did_event_study_baseline"}:
+                # Generate n-1 time dummies for two-way fixed effects
+                time_dummies = pd.get_dummies(working[time_column], prefix=time_column, drop_first=True)
+                working = pd.concat([working.drop(columns=[time_column]), time_dummies], axis=1)
+            else:
+                # For one-way fixed effects, drop time column to avoid treating it as categorical
+                working = working.drop(columns=[time_column])
         drop_columns = []
         return split_features(working, target_column=target_column, drop_columns=drop_columns)
 

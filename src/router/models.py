@@ -36,7 +36,7 @@ class RequestedEstimatorSupport(StrEnum):
 class IntentProfile:
     raw_request: str
     normalized_request: str
-    domain: str
+    domain: str | None
     task_family: str
     data_types: list[str]
     output_style: str
@@ -61,7 +61,7 @@ class RoutingDecision:
     ranked_families: list[str]
     ambiguity_high: bool
     confidence: float | None
-    domain: str
+    domain: str | None
     task_family: str
     data_types: list[str]
     output_style: str

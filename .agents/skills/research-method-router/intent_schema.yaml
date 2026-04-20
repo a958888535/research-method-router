@@ -50,6 +50,20 @@ task_families:
       - 假设
       - 决定因素
       - 关系
+      - 回归
+      - regression
+      - 显著性
+      - significance
+      - p-value
+      - t检验
+      - t-test
+      - ols
+      - logit
+      - probit
+      - 稳健标准误
+      - robust standard error
+      - 假设检验
+      - hypothesis test
   causal_panel:
     description: quasi-experimental and panel causal inference
     cues:
@@ -72,6 +86,19 @@ task_families:
       - 面板数据
       - 固定效应
       - 处理效应
+      - 断点回归
+      - regression discontinuity
+      - rdd
+      - 倾向得分匹配
+      - propensity score matching
+      - psm
+      - 自然实验
+      - natural experiment
+      - 内生性
+      - endogeneity
+      - instrumental variable
+      - iv
+      - 双重差分法
   predictive:
     description: prediction, classification, regression, and forecasting
     cues:
@@ -91,6 +118,17 @@ task_families:
       - 风险识别
       - 风险预测
       - 违约概率
+      - 机器学习
+      - machine learning
+      - 监督学习
+      - supervised learning
+      - 预测模型
+      - prediction model
+      - 训练
+      - train
+      - 训练模型
+      - train model
+      - model training
   configurational:
     description: equifinality, conjunctural causation, and set-theoretic logic
     cues:
@@ -125,6 +163,9 @@ task_families:
       - 门槛
       - 瓶颈
       - 天花板线
+      - 必要性分析
+      - 必要性检验
+      - necessity analysis
   relational:
     description: descriptive network structure and community analysis
     cues:
@@ -147,6 +188,12 @@ task_families:
       - 所有权网络
       - 中介位置
       - k核
+      - 社会网络分析
+      - sna
+      - 结构洞
+      - structural holes
+      - 网络密度
+      - network density
   graph_prediction:
     description: graph learning, node prediction, and link prediction
     cues:
@@ -166,6 +213,12 @@ task_families:
       - 链路预测
       - 图表示
       - 异质图
+      - 图卷积
+      - graph convolution
+      - 图注意力
+      - graph attention
+      - 知识图谱
+      - knowledge graph
   text_mining:
     description: text mining, disclosure analysis, and report mining
     cues:
@@ -190,6 +243,24 @@ task_families:
       - 文本分类
       - 信息抽取
       - 报告挖掘
+      - nlp
+      - 自然语言处理
+      - natural language processing
+      - 情感分析
+      - sentiment analysis
+      - 主题模型
+      - topic model
+      - lda
+      - 词嵌入
+      - word embedding
+      - 命名实体识别
+      - ner
+      - text classification
+      - 公告
+      - announcement
+      - 新闻
+      - news
+      - md&a
   anomaly_detection:
     description: anomaly, outlier, or fraud detection
     cues:
@@ -219,6 +290,12 @@ task_families:
       - 综合证据
       - 访谈
       - 定性结合
+      - 结合定量
+      - 定性案例
+      - 定量回归
+      - 定量与定性
+      - quantitative and qualitative
+      - combine quantitative
   exploratory_unsupervised:
     description: unsupervised structure discovery
     cues:
@@ -424,6 +501,14 @@ flags:
     - 深度学习
     - 神经网络
     - 变换器
+    - cnn
+    - rnn
+    - bert
+    - gpt
+    - llm
+    - 大模型
+    - 预训练
+    - pretrained
   mixed_method:
     - mixed method
     - mixed-method
@@ -433,6 +518,12 @@ flags:
     - 混合方法
     - 三角互证
     - 结合访谈
+    - 结合定量
+    - 定性案例
+    - 定量与定性
+    - 结合定量和定性
+    - quantitative and qualitative
+    - combine quantitative
   small_sample:
     - small sample
     - limited sample
@@ -441,3 +532,6 @@ flags:
     - 小样本
     - 样本有限
     - 样本较少
+    - 样本量小
+    - small n
+    - 观测值少

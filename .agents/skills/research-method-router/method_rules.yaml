@@ -7,7 +7,7 @@ selection_policy:
   bonus_rules:
     explicit_family_match: 12.0
     deep_learning_request: 7.0
-    mixed_method_request: 7.0
+    mixed_method_request: 12.0
     interpretability_preference:
       econometrics: 3.0
       necessity_nca: 2.0

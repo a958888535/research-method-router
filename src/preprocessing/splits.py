@@ -52,7 +52,8 @@ def _panel_time_split(frame: pd.DataFrame, *, entity_column: str, time_column: s
     test_set = set(test_positions)
     train_positions = [index for index in range(len(frame)) if index not in test_set]
     if not train_positions or not test_positions:
-        return _chronological_split(frame, time_column=time_column)
+        # Fallback to group holdout to preserve entity boundaries and avoid cross-group leakage
+        return _group_holdout_split(frame, group_column=entity_column)
     return sorted(train_positions), sorted(test_positions)
 
 
